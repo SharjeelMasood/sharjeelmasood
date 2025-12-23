@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharjeel Masood</title>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <nav>
+    <!-- Logo -->
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="">
+    </a>
+
+
+    <!-- Hamburger icon -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Navbar menu -->
+    <ul class="navbar" id="navbarMenu">
+      <li >
+        <a href="index.html">Home</a>
+      </li>
+      <li class="dropdown">
+        <a href="About.html">About <span class="arrow"><i class="fas fa-chevron-down"></i></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="My SKill.html">My Skills</a></li>
+          <li><a href="My Resume.html">My Resume</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="Services.html">Services <span class="arrow"><i class="fas fa-chevron-down"></i></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">WordPress</a></li>
+          <li><a href="#">Figma Design</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="Project.html">Projects <span class="arrow"><i class="fas fa-chevron-down"></i></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Project 1</a></li>
+          <li><a href="#">Project 2</a></li>
+          <li><a href="#">Project 3</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="Blog.html">Blog <span class="arrow"><i class="fas fa-chevron-down"></i></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="My blog.html">How I Learned</a></li>
+          <li><a href="htmlblog.html">HTML</a></li>
+          <li><a href="cssblog.html">CSS</a></li>
+          <li class="nested-dropdown">
+            <a href="Blog.html">More Blogs</a>
+          </li>
+        </ul>
+      </li>
+      <li><a href="Testimonial.html">Testimonial</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+
+    <!-- Social media icons -->
+    <div class="social-icons">
+      <a href="https://wa.me/+923708023058" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.linkedin.com/in/sharjeel-masood-77777b388" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/SharjeelMasood" title="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+  </nav>
+<section class="blog-header">
+  <h1>My Blog</h1>
+  <p>Web development tutorials, tips, and real project experiences.</p>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search blogs...">
+    <button onclick="searchBlogs()">Search</button>
+    <div class="search-suggestions" id="searchSuggestions"></div>
+  </div>
+</section>
+
+<section class="blog-container">
+  <div class="blog-grid" id="blogGrid"></div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+
+  <!-- Contact section -->
+
+  <section class="contact-cta">
+    <h2>Let’s Work Together</h2>
+    <p>Have a project in mind? Let’s talk.</p>
+
+    <div class="contact-buttons">
+      <a href="mailto:sharjeelmasood1256@gmail.com?subject=Website%20Project%20Inquiry" class="contact-btn primary">
+        <i class="fas fa-envelope"></i> Email Me
+      </a>
+      <a href="Contact.html" class="contact-btn">
+        Contact us
+      </a>
+    </div>
+  </section>
+  <!-- footer -->
+  <button id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="img/logo.png" alt="Logo" class="footer-logo">
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="Blog.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-legal">
+        <h4>Legal</h4>
+        <a href="terms&condition.html">Terms & Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Me</h4>
+        <div class="social-icons">
+          <a href="https://web.facebook.com/people/SM-developer/61583995924967" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://github.com/SharjeelMasood" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/sharjeel-masood-77777b388" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/yourprofile" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://twitter.com/yourprofile" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> Sharjeel Masood. All Rights Reserved.
+    </div>
+  </footer>
+
+
+<script>
+// ===== BLOG DATA per page (dummy content ready to replace) =====
+const pageBlogs = [
+  [ // Page 1
+    {title:"How I Learned Web Development and Built My Portfolio", desc:"Hi! Welcome to my little corner of the web. A few years ago, I had zero coding experience....", img:"img/thumb my blog.png", link:"My blog.html"},
+    {title:"The Story of HTML: <br> History, Importance & <br>Uses", desc:"HTML, or HyperText Markup Language, is the backbone of the web. But did you know it was first ...", img:"img/HTMLthumb.jpg", link:"htmlblog.html"},
+    {title:"The Story of CSS:<br> History, Importance &<br>Uses", desc:"CSS, or Cascading Style Sheets, is the language that makes websites look beautiful. It was first proposed by Håkon Wium Lie ...", img:"img/CSSTHUMB.webp", link:"cssblog.html"},
+    {title:"The Story of Java script(js):<br> History, Importance &<br>Uses", desc:"JavaScript is the programming language that brings life to websites by making them interactive and dynamic.", img:"img/javascript.jpeg", link:"jsblog.html"},
+    {title:"What is Programming?", desc:"Programming is the process of giving instructions to a computer so it can perform specific tasks. Computers are powerful machines, but without instructions, they cannot do anything useful....", img:"img/What is Programming.png", link:"Programming.html"},
+    {title:"How Software Is Built", desc:"Software does not appear magically. Every application, system, or digital tool goes through a structured journey before reaching users.....", img:"img/Software  Built.jpeg", link:"Software.html"},
+    {title:"What Is an Algorithm?", desc:"An algorithm is a step-by-step method used to solve a problem or complete a task. It is not limited to computers.....", img:"img/Algorithm.png", link:"Algorithm.html"},
+    {title:"How the Internet Works", desc:"The internet feels instant, but behind every click lies a powerful system working silently in the background. From opening a website to streaming....", img:"img/Internet Works.png", link:"Internet Works.html"},
+    {title:"How the Internet Actually Works Behind the Scenes", desc:"When we open a website or send a message, everything feels instant. Behind this simplicity exists one of the most complex systems...", img:"img/Internet Actually Works.png", link:"Data Travels.html"}
+  ],
+  [ // Page 2
+    {title:"What Happens When You Type a Website URL and Press Enter", desc:"Typing a website address into your browser and pressing Enter feels instant, but behind this action a complex global system...", img:"img/Website URL.png", link:"Website URL.html"},
+    {title:"How Cloud Computing Powers Modern Technology", desc:" From mobile apps and streaming platforms to global business systems, cloud computing quietly powers much of the modern digital world....", img:"img/Modern Technology.jpg", link:"Modern Technology.html"},
+    {title:"Why WordPress Is Still the Best Choice for Modern Websites", desc:"WordPress has been powering the internet for more than a decade, and even today it remains the most trusted platform for building websites....", img:"img/WordPress Thumb.jpg", link:"WordPress.html"},
+    {title:"Why Bootstrap Is Still One of the Most Powerful Front-End Frameworks", desc:"Bootstrap is one of the most widely used front-end frameworks in the world. Even after many new frameworks...", img:"img/Bootstrapimg.png", link:"Bootstrap.html"},
+    {title:"MongoDB Explained: A Modern Database for Modern Applications", desc:"world, applications generate massive amounts of data. Managing this data efficiently is one of the biggest...", img:"img/MongoDB.webp", link:"MongoDB.html"},
+    {title:"Tailwind CSS: A Utility-First Revolution in Web Design", desc:"Tailwind CSS has changed the way developers think about styling websites. Instead of writing large custom CSS...", img:"img/Tailwindcss.webp", link:"Tailwind CSS.html"},
+    {title:"How to Grow in Life: A Practical Guide to Personal Development", desc:"Growing in life does not happen overnight. It is a gradual process that requires discipline, self-awareness...", img:"img/Life growth.webp", link:"self-growth.html"},
+    {title:"Why You Should Learn React in 2026", desc:"React is one of the most powerful and popular JavaScript libraries used to build modern user  interfaces. Created by Facebook, React has completely...", img:"img/Reactjs.jpg", link:"React.html"},
+    {title:"Why Every Business Needs a Website in 2026", desc:"In today’s digital world, having a website is no longer optional — it is a necessity. Whether you run a small local shop or a growing...", img:"img/Need website.jpg", link:"Needs Website.html"}
+  ],
+  [ // Page 3
+    {title:"How GitHub Can Help You Get a Developer Job", desc:"GitHub is more than just a place to store code. For developers, it acts as a **public portfolio**, a **proof of skills**, and often the...", img:"img/Githubthumb.avif", link:"GitHub.html"},
+    {title:"Frontend Developer Roadmap (Without Overlearning)", desc:"Many beginners fail in frontend development not because the field is hard, but because they try to learn everything at once. This roadmap ...", img:"img/Fronted Roadmap.jpg", link:"frontend-roadmap.html"},
+    {title:"AI Tools Every Web Developer Should Use in 2026", desc:"Artificial Intelligence is no longer optional in web development. AI tools are changing how developers write code, design interfaces, debug...", img:"img/AI tools2026.jpg", link:"ai-tools.html"},
+    {title:"Why Learning Fundamentals Matters More Than Frameworks", desc:"Frameworks change every few years, but fundamentals stay forever. This is the difference between short-term success and a long-lasting...", img:"img/Fundamental Framework.jpg", link:"fundamentals-vs-frameworks.html"},
+    {title:"What Developers Should Learn in 2026", desc:"Technology is evolving faster than ever. By 2026, developers who focus only on tools will struggle — but those who build strong skills...", img:"img/Learn in 2026.jpg", link:"what-to-learn-in-2026.html"},
+    {title:"Complete SEO Guide 2026: Everything You Need to Know", desc:"Search Engine Optimization (SEO) in 2026 is no longer about tricks or shortcuts. It is about value, performance,...", img:"img/SEO 2026.jpg", link:"seo-complete-guide-2026.html"},
+    {title:"E-commerce Complete Guide 2026: Build, Optimize & Scale Online Stores", desc:"E-commerce in 2026 is no longer just about selling products online. It is about experience, trust, speed, and visibility....", img:"img/e-commerce 2026.jpg", link:"ecommerce-complete-guide-2026.html"},
+    {title:"Build a Fully Working Calculator Using HTML, CSS & JavaScript", desc:"Below is a live calculator. The same exact code is provided under each section with a copy icon 📋. Click the icon to copy the code instantly....", img:"img/Calculator.jpg", link:"html-css-js-calculator-complete-blog.html"},
+    {title:"How the Internet Will Look in 2030", desc:"The internet in 2030 will not just be a place to browse websites — it will feel more like a living system that understands users, adapts to...", img:"img/Internet in 2030.jpg", link:"Internet Will Look in 2030.html"}
+  ],
+  [ // Page 4
+    {title:"The Truth About No-Code Platforms", desc:"No-code platforms have exploded in popularity. They promise fast results, drag-and-drop simplicity, and freedom from complex coding...", img:"img/No-Code.jpg", link:"No-Code Platforms.html"},
+    {title:"Why Learning Logic Beats Learning Syntax", desc:"Many beginners believe that memorizing syntax is the key to becoming a good developer. They jump from one language to another, collecting...", img:"img/Logic syntax.jpg", link:"Learning Syntax.html"},
+    {title:"What Makes a Website Feel Premium", desc:"Some websites immediately feel trustworthy, smooth, and professional — while others feel cheap and unfinished, even if they offer the same...", img:"img/Website premium.jpg", link:"Website Feel Premium.html"},
+    {title:"How Mobile Users Really Use Websites", desc:"Mobile users do not browse websites the same way desktop users do. They scroll faster, decide quicker, and leave sooner if something feels...", img:"img/Mobile Website.jpg", link:"Really Use Websites.html"},
+    {title:"Why Simple Websites Convert Better Than Fancy Ones", desc:"Many website owners believe that more animations, more effects, and more features automatically mean better results. In reality, the opposite is...", img:"img/Convert website.jpg", link:"Why Simple Websites.html"},
+    {title:"How Users Actually Think While Browsing a Website", desc:"Most people believe users carefully read websites, analyze content, and make logical decisions. The truth is very different. Users browse websites...", img:"img/Actually Think.jpg", link:"Think While Browsing a Website.html"},
+    {title:"Why Simplicity Beats Complexity in Modern Web Design", desc:"In today’s digital world, users don’t want to think. They want clarity. They want speed. They want confidence....", img:"img/Modern Web design.jpg", link:"Modern Web Design.html"},
+    {title:"Edge Computing: Why Data Is Moving Closer to Users", desc:"For years, cloud computing dominated the tech world. Data was sent to far-away servers, processed...", img:"img/Edge Computer.jpg", link:"Edge Computing.html"},
+    {title:"MySQL Indexing: Why Some Queries Are Fast and Others Are Slow", desc:"Many developers blame MySQL when applications become slow. In reality, performance issues are often caused by poor indexing...", img:"img/MySql thumb.jpg", link:"MySQL Indexing.html"}
+  ],
+  [ // Page 5
+    {title:"Serverless Architecture: How Applications Scale Without Servers", desc:"Despite its name, serverless does not mean there are no servers. It means developers no longer ...", img:"img/Serverless Architecture.jpg", link:"Serverless Architecture.html"},
+    {title:"Digital Minimalism for Developers: How to Stay Focused in an Overloaded Tech World", desc:"Modern developers are surrounded by notifications, tools, frameworks, tutorials, and constant updates...", img:"img/Digital Minimalism.jpg", link:"Digital Minimalism for Developers.html"},
+    {title:"Ada Lovelace: The First Programmer and the Birth of Programming Thinking", desc:"When people talk about programming, they often imagine modern computers, screens, and code editors...", img:"img/Ada Lovelace.jpg", link:"Ada Lovelace.html"},
+    {title:"FORTRAN: The First Practical Programming Language That Changed Computing", desc:"Before FORTRAN, programming was extremely difficult. Developers had to write instructions directly...", img:"img/Fortran.jpg", link:"FORTRAN.html"},
+    {title:"Who Invented the First Computer? Complete History Explained", desc:"Computers are now an essential part of modern life. From smartphones and laptops to satellites and artificial intelligence systems...", img:"img/First computer.jpg", link:"Who Invented the First Computer.html"},
+    {title:"The Future of Web Development in 2026: Trends You Can’t Ignore", desc:"Web development is constantly evolving. The year 2026 is set to bring new technologies, smarter tools, and innovative...", img:"img/Web 2026 trends.jpg", link:"Web Development in 2026.html"},
+    {title:"How Quantum Computing Will Change Programming Forever", desc:"Quantum computing is no longer a distant dream. It promises to revolutionize the way we think about...", img:"img/Quantum Computing.jpg", link:"Programming Forever.html"},
+    {title:"Top 10 Free AI Tools Every Developer Must Use in 2026", desc:"Artificial Intelligence is now an essential part of web development, coding, design, and automation. In 2026, developers can leverage free AI tools to...", img:"img/AI tools 2026.jpg", link:"10 Free AI Tools.html"},
+    {title:"Building Your First Microservice Architecture: Step by Step Guide", desc:"Microservices are a modern approach to designing and building software systems. Instead of creating a single monolithic ...", img:"img/First Microservice.jpg", link:"Microservice Architecture.html"}
+  ],
+  [ // Page 6
+    {title:"Why Cybersecurity is the New Superpower for Developers", desc:"In today's digital age, cybersecurity is no longer just the concern of IT teams. Developers who understand...", img:"img/Cybersecurity.jpg", link:"Cybersecurity.html"},
+    {title:"Top 5 Cloud Platforms Every Developer Should Know in 2026", desc:"Cloud computing is now essential for developers. Whether building scalable web apps, deploying microservices, or experimenting with AI,...", img:"img/Top 5 Cloud.jpg", link:"Top 5 Cloud.html"},
+    {title:"The Rise of Edge Computing: What Developers Need to Know", desc:"Edge computing is transforming how applications process data. Unlike traditional cloud computing, edge computing brings processing closer to...", img:"img/Computer edge.jpg", link:"The Rise of Edge Computing.html"},
+    {title:"Why Learning WebAssembly is Crucial for Modern Developers", desc:"WebAssembly (Wasm) is transforming the web development landscape. By allowing high-performance applications to run in the browser...", img:"img/Learning WebAssembly.jpg", link:"WebAssembly.html"},
+    {title:"How to Move from Hard Times to Easier Days", desc:"Life is full of ups and downs. No one stays in easy times forever, and hard times are never permanent. Challenges appear in everyone's life...", img:"img/Hard Time.jpg", link:"From Hard Times to Easier Days.html"},
+    {title:"Why Every Business Needs Its Own Logo", desc:"A logo is much more than just a design. It represents a business's identity, values, and vision. A strong, professional logo helps a brand...", img:"img/Brand Logo.jpg", link:"Needs Its Own Logo.html"},
+    {title:"From Idea to Live Website: Complete Web Project Lifecycle", desc:"Every successful website starts with a simple idea. However, turning that idea into a fully functional live website requires ...", img:"img/Project Lifecycle.jpg", link:"Web Project Lifecycle.html"},
+    {title:"Backend Development Roadmap: Beginner to Advanced", desc:"Backend development is the engine behind every modern application. While users interact with buttons and layouts on the frontend...", img:"img/Backend Roadmap.jpg", link:"Backend Development Roadmap.html"},
+    {title:"AI + Web Development: Real-World Use Cases", desc:"Artificial Intelligence is no longer a future concept — it is already reshaping modern web development. From smart chatbots to personalized user...", img:"img/AI+Webdev.jpg", link:"AI + Web Development.html"}
+  ]
+];
+
+let filteredBlogs = pageBlogs[0];
+let currentPage = 1;
+
+const blogGrid = document.getElementById("blogGrid");
+const pagination = document.getElementById("pagination");
+const searchInput = document.getElementById("searchInput");
+const suggestionsBox = document.getElementById("searchSuggestions");
+
+// ===== RENDER BLOGS =====
+function renderBlogs(){
+  const currentBlogs = filteredBlogs;
+  if(currentBlogs.length===0){
+    blogGrid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:#f0ad4e;font-size:18px;">😕 No blog found.</div>`;
+  } else {
+    blogGrid.innerHTML=currentBlogs.map(b=>`
+      <div class="blog-post visible">
+        <img src="${b.img}" alt="${b.title}">
+        <h3>${b.title}</h3>
+        <p>${b.desc}</p>
+        <a href="${b.link}" class="read-more-link">Read More <i class="fas fa-arrow-right"></i></a>
+        <div class="post-date">Published on ${new Date().toLocaleDateString()}</div>
+        <div class="blog-actions">
+          <button class="like-btn"><i class="fas fa-heart"></i> <span class="like-count">0</span></button>
+          <button class="comment-btn"><i class="fas fa-comment"></i> Comment</button>
+        </div>
+        <div class="comment-section">
+          <div class="comments-list-wrapper"><div class="comments-list"></div></div>
+          <input type="text" class="comment-name" placeholder="Your Name">
+          <input type="text" class="comment-input" placeholder="Write a comment...">
+          <button class="add-comment-btn">Add Comment</button>
+          <button class="read-more-btn">Read More Comments →</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  renderPagination();
+  initLikeComment();
+}
+
+// ===== PAGINATION =====
+function renderPagination(){
+  const totalPages = pageBlogs.length;
+  let html="";
+  if(currentPage>1) html+=`<button onclick="changePage(${currentPage-1})">← Back</button>`;
+  let start=Math.max(1,currentPage-1);
+  let end=Math.min(totalPages,start+2);
+  if(start>1){ html+=`<button onclick="changePage(1)">1</button>`; if(start>2) html+=`<span>...</span>`;}
+  for(let i=start;i<=end;i++){ html+=`<button class="${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;}
+  if(end<totalPages){ if(end<totalPages-1) html+=`<span>...</span>`; html+=`<button onclick="changePage(${totalPages})">${totalPages}</button>`;}
+  if(currentPage<totalPages) html+=`<button onclick="changePage(${currentPage+1})">Next →</button>`;
+  pagination.innerHTML=html;
+}
+
+function changePage(page){
+  currentPage=page;
+  filteredBlogs = pageBlogs[page-1]; // select blogs for this page
+  window.scrollTo({top:0,behavior:"smooth"});
+  renderBlogs();
+}
+
+// ===== SEARCH =====
+searchInput.addEventListener("input", ()=>{
+  const value=searchInput.value.toLowerCase().trim();
+  if(value===""){ suggestionsBox.style.display="none"; filteredBlogs=pageBlogs[currentPage-1]; renderBlogs(); return; }
+  const matches = pageBlogs.flat().filter(b=>b.title.toLowerCase().includes(value)).slice(0,5);
+  if(matches.length===0){
+    suggestionsBox.innerHTML=`<div style="color:#f0ad4e;text-align:center;">😕 No results found for "${searchInput.value}"</div>`;
+    suggestionsBox.style.display="block"; return;
+  }
+  suggestionsBox.innerHTML = matches.map(b=>`<div>${b.title}</div>`).join("");
+  suggestionsBox.style.display="block";
+  [...suggestionsBox.children].forEach(item=>{ item.onclick=()=>{ searchInput.value=item.textContent; suggestionsBox.style.display="none"; searchBlogs(); }; });
+});
+
+function searchBlogs(){
+  const val=searchInput.value.toLowerCase();
+  filteredBlogs = pageBlogs.flat().filter(b=>b.title.toLowerCase().includes(val));
+  renderBlogs();
+}
+
+document.addEventListener("click",(e)=>{if(!e.target.closest(".search-box")) suggestionsBox.style.display="none";});
+
+// ===== LIKE + COMMENT =====
+function initLikeComment(){
+  document.querySelectorAll('.like-btn').forEach((btn,index)=>{
+    const postId="blogLike_"+index;
+    const storedCount=localStorage.getItem(postId);
+    if(storedCount){ btn.classList.add('liked'); btn.querySelector('.like-count').textContent=storedCount; btn.disabled=true; }
+    btn.addEventListener('click', ()=>{
+      if(!localStorage.getItem(postId)){
+        let count=parseInt(btn.querySelector('.like-count').textContent); count++;
+        btn.querySelector('.like-count').textContent=count;
+        btn.classList.add('liked'); btn.disabled=true;
+        localStorage.setItem(postId,count);
+      }
+    });
+  });
+  document.querySelectorAll('.comment-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const section=btn.closest('.blog-post').querySelector('.comment-section');
+      section.style.display=section.style.display==='block'?'none':'block';
+    });
+  });
+}
+
+ 
+//  contact/footer js
+window.addEventListener("load",()=>{
+  document.querySelector(".contact-cta").classList.add("visible");
+});
+// footer
+
+// Auto year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Reveal animation
+window.addEventListener("load",()=>{
+  document.querySelector(".footer-top").classList.add("visible");
+});
+const scrollTopBtn = document.getElementById('scrollTop');
+
+window.onscroll = function() {
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    scrollTopBtn.style.display = "block";
+  } else {
+    scrollTopBtn.style.display = "none";
+  }
+};
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+// Mobile menu toggle
+function toggleMenu() {
+  document.getElementById("navbarMenu").classList.toggle("show");
+}
+
+// Active menu (perfect fix)
+const activePage =
+  window.location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".navbar li a").forEach(link => {
+  if (link.getAttribute("href") === activePage) {
+    link.parentElement.classList.add("active");
+  }
+});
+
+renderBlogs();
+</script>
+
+</body>
+
+</html>
